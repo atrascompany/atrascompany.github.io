@@ -1,4 +1,4 @@
-/* ATRAS Website v1.1.2 — Bilingual (FA/EN) + Lightbox + Static/D1 RFQ + Mobile-Safe Router */
+/* ATRAS Website v1.1.3 — Bilingual (FA/EN) + Lightbox + Static/D1 RFQ + Enhanced Hero */
 window.ATRAS_CATALOG = {
   "categories": [
     {
@@ -1125,9 +1125,10 @@ window.ATRAS_CATALOG = {
   const layerToolsRight = document.getElementById('layerToolsRight');
   const heroOverlayTop = document.getElementById('heroOverlayTop');
   const heroBottomBar = document.getElementById('heroBottomBar');
+  const heroProgressBar = document.getElementById('heroProgressBar');
 
   const HERO_TOTAL_FRAMES = 48;
-  const HERO_LOOPS = 1.0;
+  const HERO_LOOPS = 2.0;
   const heroFrames = new Array(HERO_TOTAL_FRAMES);
   let lastDrawnFrame = -1;
 
@@ -1168,18 +1169,18 @@ window.ATRAS_CATALOG = {
       heroPreloadScheduled = false;
       if (activeRoute !== '/') return;
       let loaded = 0;
-      while (heroPreloadIdx < HERO_TOTAL_FRAMES && loaded < 6) {
+      while (heroPreloadIdx < HERO_TOTAL_FRAMES && loaded < 8) {
         if (!heroFrames[heroPreloadIdx]) { loadHeroFrame(heroPreloadIdx); loaded++; }
         heroPreloadIdx++;
       }
       if (heroPreloadIdx < HERO_TOTAL_FRAMES && activeRoute === '/') {
         heroPreloadScheduled = true;
-        if ('requestIdleCallback' in window) window.requestIdleCallback(nextBatch, { timeout: 600 });
-        else window.setTimeout(nextBatch, 90);
+        if ('requestIdleCallback' in window) window.requestIdleCallback(nextBatch, { timeout: 350 });
+        else window.setTimeout(nextBatch, 50);
       }
     }
-    if ('requestIdleCallback' in window) window.requestIdleCallback(nextBatch, { timeout: 800 });
-    else window.setTimeout(nextBatch, 180);
+    if ('requestIdleCallback' in window) window.requestIdleCallback(nextBatch, { timeout: 400 });
+    else window.setTimeout(nextBatch, 90);
   }
 
   function drawHeroFrame(index) {
@@ -1221,18 +1222,18 @@ window.ATRAS_CATALOG = {
     const swarfBaseY = isMobileHero ? 64 : 78;
 
     // Pure GPU transform (zero letterSpacing reflow!)
-    layerWordmarkWrap.style.transform = 'translate3d(0, ' + (wmBaseY - p * 108).toFixed(2) + 'px, 0) scale(' + (0.96 + p * 0.16).toFixed(4) + ')';
+    layerWordmarkWrap.style.transform = 'translate3d(0, ' + (wmBaseY - p * 96).toFixed(2) + 'px, 0) scale(' + (0.96 + p * 0.16).toFixed(4) + ')';
     layerWordmarkWrap.style.opacity = (1 - Math.max(0, (p - 0.72) / 0.28) * 0.5).toFixed(3);
 
-    layerSwarf.style.transform = 'translate3d(0, ' + (swarfBaseY - p * 116).toFixed(2) + 'px, 0) scale(' + (0.84 + p * 0.52).toFixed(4) + ') rotate(' + (-4 + p * 30).toFixed(2) + 'deg)';
+    layerSwarf.style.transform = 'translate3d(0, ' + (swarfBaseY - p * 102).toFixed(2) + 'px, 0) scale(' + (0.84 + p * 0.52).toFixed(4) + ') rotate(' + (-4 + p * 60).toFixed(2) + 'deg)';
     layerSwarf.style.opacity = clamp(0.7 + Math.sin(p * Math.PI) * 0.26 - Math.max(0, p - 0.8) * 2.0, 0.2, 1).toFixed(3);
 
-    const partInFront = p > 0.24;
+    const partInFront = p > 0.18;
     layerWordmarkWrap.style.zIndex = partInFront ? '2' : '5';
     layerGear.style.zIndex = partInFront ? '6' : '4';
     const frameIdx = prefersReducedMotion ? 0 : Math.floor((p * HERO_LOOPS * HERO_TOTAL_FRAMES) % HERO_TOTAL_FRAMES);
     drawHeroFrame(frameIdx);
-    layerGear.style.transform = 'translate3d(0, ' + (gearBaseY - p * 124).toFixed(2) + 'px, 0) scale(' + (0.95 + p * 0.22).toFixed(4) + ')';
+    layerGear.style.transform = 'translate3d(0, ' + (gearBaseY - p * 96).toFixed(2) + 'px, 0) scale(' + (0.95 + p * 0.24).toFixed(4) + ')';
 
     const toolProg = Math.max(0, (p - 0.28) / 0.72);
     const toolShift = Math.pow(toolProg, 1.8) * 14;
@@ -1242,14 +1243,17 @@ window.ATRAS_CATALOG = {
     layerToolsRight.style.transform = 'translate3d(' + toolShift.toFixed(2) + 'vw, ' + (p * 18).toFixed(2) + 'px, 0) scale(' + (1 + p * 0.12).toFixed(4) + ') rotate(' + (p * 5).toFixed(2) + 'deg)';
     layerToolsRight.style.opacity = toolOpacity.toFixed(3);
 
-    const topFade = clamp(1 - p * 2.2, 0, 1);
+    const topFade = clamp(1 - p * 2.6, 0, 1);
     heroOverlayTop.style.opacity = topFade.toFixed(3);
     heroOverlayTop.style.transform = 'translate3d(0, ' + (-p * 34).toFixed(2) + 'px, 0)';
     if (heroBottomBar) {
-      const botFade = clamp(1 - p * 2.8, 0, 1);
+      const botFade = clamp(1 - p * 3.0, 0, 1);
       heroBottomBar.style.opacity = botFade.toFixed(3);
       heroBottomBar.style.transform = 'translate3d(0, ' + (p * 22).toFixed(2) + 'px, 0)';
       heroBottomBar.style.pointerEvents = botFade > 0.15 ? 'auto' : 'none';
+    }
+    if (heroProgressBar) {
+      heroProgressBar.style.transform = 'scaleX(' + clamp(p, 0, 1).toFixed(4) + ')';
     }
   }
 
@@ -1265,7 +1269,8 @@ window.ATRAS_CATALOG = {
       rafId = null; // 0% idle CPU!
       return;
     }
-    currentP += diff * 0.095;
+    const followFactor = window.innerWidth <= 768 ? 0.36 : 0.20;
+    currentP += diff * followFactor;
     renderHero(currentP);
     rafId = window.requestAnimationFrame(tick);
   }

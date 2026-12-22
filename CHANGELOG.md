@@ -1,5 +1,12 @@
 # ATRAS Website — Changelog
 
+## v1.1.3 (2026-12-22)
+**Enhanced Scroll-Driven Hero Rotation** (`https://atrascompany.github.io/`):
+- Extended hero scroll track to `440vh` on desktop and `310vh` on mobile (up from `270vh` / `165vh`) so quick mouse scrolls or thumb swipes showcase the full rotation smoothly.
+- Increased gear shaft rotation from `1.0` to `2.0` full revolutions (`HERO_LOOPS = 2.0`), tuned swarf rotation to `60deg`, and kept the shaft cleanly framed vertically throughout the track.
+- Increased scroll-follow responsiveness (`0.20` desktop / `0.36` mobile instead of `0.095`) and accelerated background idle preloading (`8` frames/batch) with zero extra download weight.
+- Added a subtle GPU-composited crimson scroll-progress hairline (`#heroProgressBar`, `scaleX`) at the bottom of the sticky hero stage.
+
 ## v1.1.2 (2026-12-22)
 **Official GitHub Pages Release** (`https://atrascompany.github.io/`) — mobile route-transition stability fix and migration to the dedicated **ATRAS** GitHub account.
 
