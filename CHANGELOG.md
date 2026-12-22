@@ -1,5 +1,11 @@
 # ATRAS Website — Changelog
 
+## v1.1.4 (2026-12-22)
+**Hero Timing Polish & Dark Custom Scrollbar** (`https://atrascompany.github.io/`):
+- Tuned hero scroll track to 80% of v1.1.3 travel (`370vh` desktop / `270vh` mobile) for a crisp, well-paced 2-revolution spin.
+- Kept the `ATRAS` wordmark in front of the spinning shaft `1.75×` longer (`p > 0.32` instead of `0.18`) before ducking behind the gear.
+- Added `color-scheme: dark` and a sleek slim dark scrollbar (`7px`, `#2A3442` on `#0C0F13`) to replace the default light Windows scrollbar.
+
 ## v1.1.3 (2026-12-22)
 **Enhanced Scroll-Driven Hero Rotation** (`https://atrascompany.github.io/`):
 - Extended hero scroll track to `440vh` on desktop and `310vh` on mobile (up from `270vh` / `165vh`) so quick mouse scrolls or thumb swipes showcase the full rotation smoothly.

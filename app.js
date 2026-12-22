@@ -1,4 +1,4 @@
-/* ATRAS Website v1.1.3 — Bilingual (FA/EN) + Lightbox + Static/D1 RFQ + Enhanced Hero */
+/* ATRAS Website v1.1.4 — Bilingual (FA/EN) + Lightbox + Static/D1 RFQ + Refined Hero */
 window.ATRAS_CATALOG = {
   "categories": [
     {
@@ -1223,12 +1223,13 @@ window.ATRAS_CATALOG = {
 
     // Pure GPU transform (zero letterSpacing reflow!)
     layerWordmarkWrap.style.transform = 'translate3d(0, ' + (wmBaseY - p * 96).toFixed(2) + 'px, 0) scale(' + (0.96 + p * 0.16).toFixed(4) + ')';
-    layerWordmarkWrap.style.opacity = (1 - Math.max(0, (p - 0.72) / 0.28) * 0.5).toFixed(3);
+    layerWordmarkWrap.style.opacity = (1 - Math.max(0, (p - 0.78) / 0.22) * 0.45).toFixed(3);
 
     layerSwarf.style.transform = 'translate3d(0, ' + (swarfBaseY - p * 102).toFixed(2) + 'px, 0) scale(' + (0.84 + p * 0.52).toFixed(4) + ') rotate(' + (-4 + p * 60).toFixed(2) + 'deg)';
     layerSwarf.style.opacity = clamp(0.7 + Math.sin(p * Math.PI) * 0.26 - Math.max(0, p - 0.8) * 2.0, 0.2, 1).toFixed(3);
 
-    const partInFront = p > 0.18;
+    // Keep ATRAS wordmark in front 1.75x longer (0.18 -> 0.32) before ducking behind the spinning shaft
+    const partInFront = p > 0.32;
     layerWordmarkWrap.style.zIndex = partInFront ? '2' : '5';
     layerGear.style.zIndex = partInFront ? '6' : '4';
     const frameIdx = prefersReducedMotion ? 0 : Math.floor((p * HERO_LOOPS * HERO_TOTAL_FRAMES) % HERO_TOTAL_FRAMES);
