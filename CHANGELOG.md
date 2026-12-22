@@ -1,0 +1,43 @@
+# ATRAS Website — Changelog
+
+## v1.1.2 (2026-12-22)
+**Official GitHub Pages Release** (`https://atrascompany.github.io/`) — mobile route-transition stability fix and migration to the dedicated **ATRAS** GitHub account.
+
+### Fixed & Changed
+- **Eliminated Mobile RFQ Blank-Screen / Hang:** Replaced `window.location.hash` mutation with `history.pushState` (+ duplicate `hashchange` guard), replaced smooth-scroll-on-route-change with synchronous `forceScrollTop()`, and changed `html { scroll-behavior: auto; }`.
+- **RTL Honeypot Layout Fix:** Switched `.hp-field` from `left: -9999px` to `clip-path: inset(50%)` inside `position: relative` `.rfq-form`.
+- **Mobile GPU Optimization:** Disabled heavy `backdrop-filter`, `perspective`, `preserve-3d`, permanent `will-change`, and `.noise-overlay` on `<= 768px`, paused animations when `#view-home` is hidden, and stopped background hero-frame preloading on non-`/` routes.
+- **Hidden Floating CTA Over Initial Hero:** Kept `.floating-cta` hidden on `/` while `scrollY < 260` so the mobile scroll cue remains unobstructed.
+- **Cache-Busting & URL Migration:** Added `?v=1.1.2` to `styles.css` and `app.js`, and updated canonical, Open Graph, Twitter Card, `og-cover.jpg`, JSON-LD `Organization` schema, `robots.txt`, and `sitemap.xml` to `https://atrascompany.github.io/`.
+
+## v1.1.1 (2026-12-22)
+**Initial GitHub Pages Edition** — fast, VPN-free static hosting with zero backend internals exposed publicly.
+
+### Changed & Added
+- Migrated canonical URL, Open Graph, Twitter Card, `og-cover.jpg`, JSON-LD `Organization` schema, `robots.txt`, and `sitemap.xml` to GitHub Pages.
+- Added `.nojekyll`, `README.md`, `strict-origin-when-cross-origin` referrer meta, and a tight Content Security Policy (CSP) meta tag.
+- Upgraded `/contact` RFQ form for clean static hosting (zero failing API calls): generates a cryptographic tracking code (`ATR-2026-XXXXXX`), displays honest bilingual confirmation, adds a **Copy Full Summary** button, pre-filled `mailto:` button, and direct phone call (`09132233870`).
+- Excluded server-only files (`_worker.js`, `schema.sql`, `_routes.json`, `_headers`) from the public repository.
+
+## v1.1.0 (2026-12-22)
+Production release deployed to **Cloudflare Pages** with a serverless **Cloudflare D1** RFQ backend.
+
+### Performance & Bug Fixes
+- **On-Demand `requestAnimationFrame`:** Hero animation loop now pauses completely when settled, scrolled past the hero, or on secondary routes (0% idle CPU).
+- **Zero Scroll Layout Reflow:** Removed `letterSpacing` mutation inside the scroll animation loop.
+- **Progressive 48-Frame Preloading:** Eager frame `0` → 12 keyframes → remaining 36 frames on `window.load` / `requestIdleCallback`.
+- **Self-Hosted Fonts (`assets/fonts/`):** Bundled `Vazirmatn`, `Inter`, and `Space Grotesk` variable WOFF2 subsets locally with `font-display: swap` (zero Google Fonts blocking).
+- **Edge-Cleaned Hero Frames:** Applied alpha defringing to all 48 spinning gear frames (`f_00.webp`..`f_47.webp`) to eliminate white matte halos on dark backgrounds.
+- **Fixed LTR Toast Centering:** Toast now centers accurately in both Persian (RTL) and English (LTR).
+- **Fixed Mobile Part Card Padding:** Applied compact padding cleanly to `.part-caption` instead of `.part-meta`, and consolidated fragmented `@media (max-width: 768px)` rules without `!important` conflicts.
+- **Removed Dead Code:** Deleted unused `assets/hero_gear.webp` and wired `#profileModal` to real buttons on `/about` and the footer.
+
+### Features & Backend
+- **Serverless RFQ Backend (`_worker.js` + Cloudflare D1):** `GET /api/health`, `POST /api/rfq` (honeypot, SHA-256 IP rate limiting, `ATR-2026-XXXXXX` tracking code), and constant-time authenticated `GET/PATCH /api/rfq`.
+- **Real `/contact`, `/capabilities`, and `/about` Pages:** Complete bilingual content (adhering strictly to brand truthfulness rules — no fake certifications or invented tolerances).
+- **Enhanced Catalog & Lightbox:** Technical part-code badges on cards, interactive Lightbox modal with keyboard navigation and prefilled RFQ action, live search in `/portfolio`, and featured horizontal card layout for single-item categories (PTFE).
+- **Hero CTAs & Animated Scroll Cue:** Clear primary actions and subtle scroll indicator at the bottom of the Hero stage.
+- **SEO & Brand Assets:** Generated `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `og-cover.jpg` (1200×630), `capabilities-hero.webp`, `about-qa.webp`, Open Graph/Twitter tags, fixed JSON-LD schema, `robots.txt`, and `sitemap.xml`.
+
+## v1.0.0 (2026-12-22)
+First bilingual static release (FA/EN, 4 categories, 24 real machined parts, 48-frame Hero).

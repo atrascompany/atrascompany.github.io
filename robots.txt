@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://atrascompany.github.io/sitemap.xml
