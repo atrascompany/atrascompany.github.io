@@ -1,4 +1,4 @@
-/* ATRAS Website v1.1.4 — Bilingual (FA/EN) + Lightbox + Static/D1 RFQ + Refined Hero */
+/* ATRAS Website v1.1.5 — Bilingual (FA/EN) + Lightbox + Static/D1 RFQ + Refined Hero */
 window.ATRAS_CATALOG = {
   "categories": [
     {
@@ -237,7 +237,7 @@ window.ATRAS_CATALOG = {
       about_title: 'درباره مجموعه صنعت کاران اترس (ATRAS)',
       about_subtitle: 'شریک تخصصی تولید قطعات دقیق فلزی و پلیمری در تیراژ صنعتی برای مجموعه‌های مهندسی و خطوط تولید B2B.',
       about_story_title: 'تمرکز بر تکرارپذیری، انضباط مهندسی و تعهد تأمین',
-      about_story_p1: 'صنعت کاران اترس (ATRAS) با بهره‌گیری از چندین خط ماشین‌کاری خودکار CNC و تیمی متشکل از بیش از ۱۰ متخصص فنی در شهرک صنعتی اصفهان فعالیت می‌کند. مأموریت ما ایجاد یک زنجیره تأمین قابل اتکا برای قطعات حساس خطوط تولید است.',
+      about_story_p1: 'صنعت کاران اترس (ATRAS) با بهره‌گیری از چندین خط ماشین‌کاری خودکار CNC و تیمی متشکل از بیش از ۱۰ متخصص فنی در شهرک صنعتی نائین (استان اصفهان) فعالیت می‌کند. مأموریت ما ایجاد یک زنجیره تأمین قابل اتکا برای قطعات حساس خطوط تولید است.',
       about_story_p2: 'در همکاری‌های سازمانی B2B، امنیت اطلاعات فنی و محرمانگی نقشه‌های مهندسی (NDA) یک اصل خدشه‌ناپذیر است. تمام مراحل از تحلیل اولیه نقشه و ساخت نمونه تا تولید انبوه و بسته‌بندی تحت پایش مستقیم تیم فنی و کنترل کیفیت انجام می‌شود.',
       about_pdf_btn: 'ذخیره نسخه چاپی / PDF معرفی‌نامه',
       about_qa_alt: 'ابزارهای اندازه‌گیری دقیق و کنترل کیفیت ابعادی در اترس',
@@ -288,7 +288,7 @@ window.ATRAS_CATALOG = {
       footer_sales_label: 'واحد بازرگانی:',
       footer_email_label: 'ایمیل سازمانی:',
       footer_addr_label: 'نشانی کارخانه:',
-      footer_addr_val: 'اصفهان، شهرک صنعتی، زون ماشین‌کاری دقیق',
+      footer_addr_val: 'اصفهان، شهرک صنعتی نائین',
       footer_hours_label: 'ساعات کاری:',
       footer_hours_val: 'شنبه تا چهارشنبه ۸:۰۰ تا ۱۷:۰۰ • پنج‌شنبه ۸:۰۰ تا ۱۳:۰۰',
       footer_cta: 'ارتباط با واحد بازرگانی',
@@ -432,7 +432,7 @@ window.ATRAS_CATALOG = {
       about_title: 'About Sanat Karan Atras (ATRAS)',
       about_subtitle: 'Specialized B2B partner for automated high-volume production of precision metal and polymer components.',
       about_story_title: 'Focused on repeatability, engineering discipline, and reliable supply',
-      about_story_p1: 'Operating multiple automated CNC machining lines with a team of more than 10 technical specialists in Isfahan Industrial Town, Sanat Karan Atras builds dependable supply chains for critical production-line components.',
+      about_story_p1: 'Operating multiple automated CNC machining lines with a team of more than 10 technical specialists in Naein Industrial Town (Isfahan, Iran), Sanat Karan Atras builds dependable supply chains for critical production-line components.',
       about_story_p2: 'In every B2B partnership, technical confidentiality (NDA) and protection of client drawings are non-negotiable. From initial engineering review and prototyping to series production and packaging, our technical and QC teams oversee every stage.',
       about_pdf_btn: 'Print / Save Company Profile PDF',
       about_qa_alt: 'Precision metrology instruments and dimensional quality control at Atras',
@@ -483,7 +483,7 @@ window.ATRAS_CATALOG = {
       footer_sales_label: 'Commercial Unit:',
       footer_email_label: 'Corporate Email:',
       footer_addr_label: 'Factory Address:',
-      footer_addr_val: 'Precision Machining Zone, Industrial Town, Isfahan, Iran',
+      footer_addr_val: 'Naein Industrial Town, Isfahan, Iran',
       footer_hours_label: 'Working Hours:',
       footer_hours_val: 'Sat–Wed 08:00–17:00 • Thu 08:00–13:00',
       footer_cta: 'Contact Commercial Unit',

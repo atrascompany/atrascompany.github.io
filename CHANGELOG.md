@@ -1,5 +1,10 @@
 # ATRAS Website — Changelog
 
+## v1.1.5 (2026-12-22)
+**Factory Address & Prominent Partner Marquee** (`https://atrascompany.github.io/`):
+- Updated factory address across JSON-LD, `/contact`, `/about`, and footer (FA & EN) to **اصفهان، شهرک صنعتی نائین** (`Naein Industrial Town, Isfahan, Iran`).
+- Enlarged and elevated partner marquee chips with full-contrast `#F1F5F9` bold typography (`1.06rem` desktop / `0.98rem` mobile), larger crimson icon badges, dark bordered cards, and a subtler eyebrow label (`0.74rem` / `0.70rem`) so partner names stand out clearly on both mobile and desktop.
+
 ## v1.1.4 (2026-12-22)
 **Hero Timing Polish & Dark Custom Scrollbar** (`https://atrascompany.github.io/`):
 - Tuned hero scroll track to 80% of v1.1.3 travel (`370vh` desktop / `270vh` mobile) for a crisp, well-paced 2-revolution spin.

@@ -1,4 +1,4 @@
-/* ATRAS Website v1.1.4 — Consolidated Responsive RTL/LTR Stylesheet */
+/* ATRAS Website v1.1.5 — Consolidated Responsive RTL/LTR Stylesheet */
 :root {
   --bg-base: #0C0F13;
   --bg-surface: #12161C;
@@ -601,46 +601,47 @@ main { flex: 1; width: 100%; }
 .inline-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* ==================== INFINITE MARQUEE ==================== */
-.marquee-section { background-color: #0F1318; border-top: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-dark); padding: 26px 0; overflow: hidden; }
-.marquee-label { text-align: center; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 16px; }
+.marquee-section { background-color: #0F1318; border-top: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-dark); padding: 34px 0; overflow: hidden; }
+.marquee-label { text-align: center; font-size: 0.74rem; letter-spacing: 0.01em; color: var(--text-muted); margin-bottom: 18px; }
 .marquee-viewport {
   position: relative;
   width: 100%;
   overflow: hidden;
   direction: ltr;
-  mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, black 7%, black 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 7%, black 93%, transparent 100%);
 }
-.marquee-track { display: flex; width: max-content; align-items: center; animation: marqueeLoop 34s linear infinite; }
+.marquee-track { display: flex; width: max-content; align-items: center; animation: marqueeLoop 36s linear infinite; }
 .marquee-viewport:hover .marquee-track { animation-play-state: paused; }
-.marquee-group { display: flex; align-items: center; gap: 44px; padding-right: 44px; }
+.marquee-group { display: flex; align-items: center; gap: 26px; padding-right: 26px; }
 .partner-item {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  filter: grayscale(100%);
-  opacity: 0.62;
-  transition: filter 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  gap: 12px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border-dark-strong);
+  background-color: rgba(18, 22, 28, 0.9);
+  opacity: 0.94;
+  transition: opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
   direction: rtl;
   white-space: nowrap;
 }
-.partner-item:hover { filter: grayscale(0%); opacity: 1; border-color: var(--border-dark-strong); background-color: var(--bg-surface); }
+.partner-item:hover { opacity: 1; border-color: rgba(185, 43, 50, 0.7); background-color: var(--bg-elevated); transform: translateY(-1px); }
 .partner-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(185, 43, 50, 0.14);
-  border: 1px solid rgba(185, 43, 50, 0.45);
+  background: rgba(185, 43, 50, 0.16);
+  border: 1px solid rgba(185, 43, 50, 0.55);
   color: var(--accent-red-bright);
   flex-shrink: 0;
 }
-.partner-name { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+.partner-mark svg { width: 17px; height: 17px; }
+.partner-name { font-size: 1.06rem; font-weight: 700; color: #F1F5F9; }
 @keyframes marqueeLoop { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ==================== POSITIONING ==================== */
@@ -1397,9 +1398,13 @@ main { flex: 1; width: 100%; }
   .scroll-cue-mouse { width: 15px; height: 23px; }
 
   /* Marquee & Sections */
-  .marquee-section { padding: 18px 0; }
-  .partner-item { padding: 6px 10px; gap: 7px; }
-  .partner-name { font-size: 0.78rem; }
+  .marquee-section { padding: 26px 0; }
+  .marquee-label { font-size: 0.7rem; margin-bottom: 14px; }
+  .marquee-group { gap: 16px; padding-right: 16px; }
+  .partner-item { padding: 10px 16px; gap: 10px; border-radius: 9px; }
+  .partner-mark { width: 32px; height: 32px; }
+  .partner-mark svg { width: 16px; height: 16px; }
+  .partner-name { font-size: 0.98rem; font-weight: 700; }
   .section { padding: 48px 0; }
   .positioning-grid { gap: 22px; }
   .inline-cta-banner { padding: 20px 18px; }
