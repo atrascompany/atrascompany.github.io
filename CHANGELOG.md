@@ -1,5 +1,9 @@
 # ATRAS Website — Changelog
 
+## v1.1.6 (2026-12-23)
+**Tighter Hero Scroll Distance (`0.7×`)** (`https://atrascompany.github.io/`):
+- Scaled actual hero scroll travel (`trackHeight - 100vh`) to `0.7×`: desktop `370vh → 290vh` (`270vh → 190vh` scroll), mobile `270vh → 220vh` (`170vh → 120vh` scroll), keeping the 2-revolution rotation and `ATRAS` wordmark timing intact.
+
 ## v1.1.5 (2026-12-22)
 **Factory Address & Prominent Partner Marquee** (`https://atrascompany.github.io/`):
 - Updated factory address across JSON-LD, `/contact`, `/about`, and footer (FA & EN) to **اصفهان، شهرک صنعتی نائین** (`Naein Industrial Town, Isfahan, Iran`).

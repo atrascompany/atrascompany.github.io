@@ -1,4 +1,4 @@
-/* ATRAS Website v1.1.5 — Consolidated Responsive RTL/LTR Stylesheet */
+/* ATRAS Website v1.1.6 — Consolidated Responsive RTL/LTR Stylesheet */
 :root {
   --bg-base: #0C0F13;
   --bg-surface: #12161C;
@@ -312,7 +312,7 @@ main { flex: 1; width: 100%; }
 .route-subpage.active { display: block; }
 
 /* ==================== SCROLL-DRIVEN HERO ==================== */
-.hero-scroll-track { position: relative; min-height: 370vh; width: 100%; background-color: var(--bg-base); }
+.hero-scroll-track { position: relative; min-height: 290vh; width: 100%; background-color: var(--bg-base); }
 .hero-sticky {
   position: sticky;
   top: 0;
@@ -1366,7 +1366,7 @@ main { flex: 1; width: 100%; }
   .brand-fa { font-size: 0.67rem; }
 
   /* Hero */
-  .hero-scroll-track { min-height: 270vh; }
+  .hero-scroll-track { min-height: 220vh; }
   .hero-sticky::after { height: 22%; }
   .hero-grid-lines { inset: calc(var(--nav-height) + 8px) 12px 12px; }
   .hero-overlay-top { top: calc(var(--nav-height) + 10px); inset-inline: 14px; }
