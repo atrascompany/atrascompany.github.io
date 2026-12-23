@@ -947,7 +947,7 @@ main { flex: 1; width: 100%; }
   padding: 20px 18px;
 }
 @media (min-width: 1081px) {
-  #view-about .material-chip h3 { min-height: 2.75em; }
+  #view-about .material-chip h3 { min-height: 52px; }
 }
 .material-tag {
   display: inline-block;
@@ -1459,9 +1459,11 @@ main { flex: 1; width: 100%; }
   .gallery-controls::-webkit-scrollbar { display: none; }
   .filter-btn { flex: 0 0 auto; white-space: nowrap; }
 
-  /* Full-width stacked buttons in Mobile CTA banners & RFQ form */
-  .inline-cta-actions { width: 100%; flex-direction: column; }
+  /* Full-width stacked buttons in Mobile CTA banners, About & RFQ form */
+  .inline-cta-actions,
+  .about-actions { width: 100%; flex-direction: column; }
   .inline-cta-actions .btn,
+  .about-actions .btn,
   .form-actions .btn { width: 100%; }
   .form-actions { flex-direction: column; }
 
