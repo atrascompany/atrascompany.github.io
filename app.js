@@ -1,4 +1,4 @@
-/* ATRAS Website v1.1.5 — Bilingual (FA/EN) + Lightbox + Static/D1 RFQ + Refined Hero */
+/* ATRAS Website v1.2.0 — Bilingual (FA/EN) + Lightbox + Static/D1 RFQ + Full UI/UX Polish */
 window.ATRAS_CATALOG = {
   "categories": [
     {
@@ -167,7 +167,7 @@ window.ATRAS_CATALOG = {
       cap_2_title: 'تولید سری‌تراشی خودکار',
       cap_2_desc: 'اجرای سفارش‌های تیراژ بالا روی خطوط خودکار باردهی جهت حفظ پیوستگی تأمین در خطوط صنعتی.',
       cap_3_title: 'ماشین‌کاری چندآلیاژی',
-      cap_3_desc: 'پردازش تخصصی استیل ضدزنگ، فولادهای آلیاژی، برنج، آلومینیوم و پلیمرهای مهندسی نظیر PTFE.',
+      cap_3_desc: 'پردازش تخصصی استیل ضدزنگ، فولادهای آلیاژی، برنج، آلومینیوم و پلیمرهای مهندسی (PTFE).',
       cap_4_title: 'کنترل کیفیت ابعادی',
       cap_4_desc: 'بازرسی دقیق هندسی و ابعادی در ایستگاه‌های کنترل حین تولید و تأیید نهایی پیش از بسته‌بندی.',
       cap_details: 'جزئیات فنی',
@@ -746,15 +746,29 @@ window.ATRAS_CATALOG = {
     applyRoute(safe, true);
   }
 
+  let isFooterVisible = false;
+  const siteFooter = document.querySelector('.site-footer');
+  if (siteFooter && 'IntersectionObserver' in window) {
+    const footerObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        isFooterVisible = entry.isIntersecting;
+      });
+      updateFloatingCta(window.scrollY || window.pageYOffset || 0);
+    }, { threshold: 0.05 });
+    footerObserver.observe(siteFooter);
+  }
+
   function updateFloatingCta(scrollY) {
     if (!floatingRfqBtn) return;
-    const hide = activeRoute === '/contact' || (activeRoute === '/' && scrollY < 260);
+    const hide = activeRoute === '/contact' || isFooterVisible || (activeRoute === '/' && scrollY < 260);
     floatingRfqBtn.classList.toggle('is-hidden', hide);
   }
 
   function applyRoute(route, shouldScroll) {
     const safe = validRoutes.includes(route) ? route : '/';
     activeRoute = safe;
+    if (partLightbox && partLightbox.classList.contains('open')) closeLightbox();
+    if (profileModal && profileModal.classList.contains('open')) closeProfileModal();
     if (homeView) homeView.classList.toggle('is-hidden', safe !== '/');
     subViews.forEach(function (v) { v.classList.toggle('active', v.getAttribute('data-view') === safe); });
     routeLinks.forEach(function (a) {
@@ -798,6 +812,11 @@ window.ATRAS_CATALOG = {
     if (next === activeRoute) return;
     applyRoute(next, true);
   });
+  window.addEventListener('popstate', function () {
+    const next = getCurrentRoute();
+    if (next === activeRoute) return;
+    applyRoute(next, true);
+  });
 
   /* Landing Page: 4 Category Showcase Cards + Expandable Panel */
   const categoryGrid = document.getElementById('categoryGrid');
@@ -824,7 +843,7 @@ window.ATRAS_CATALOG = {
         '<div class="category-body">' +
           '<div>' +
             '<h3 class="category-title">' + catName(cat) + '</h3>' +
-            '<p class="category-meta">' + formatCount(count) + ' ' + t('cat_count_suffix') + '</p>' +
+            '<p class="category-meta">' + (currentLang === 'en' && count === 1 ? '1 machined part listed' : (formatCount(count) + ' ' + t('cat_count_suffix'))) + '</p>' +
           '</div>' +
           '<span class="category-action">' + (selectedHomeCatId === cat.id ? t('cat_close_action') : t('cat_view_action')) + '</span>' +
         '</div>';

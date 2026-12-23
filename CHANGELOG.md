@@ -1,5 +1,14 @@
 # ATRAS Website — Changelog
 
+## v1.2.0 (2026-12-23)
+**Full-Site UI/UX Audit Polish & Optimization** (`https://atrascompany.github.io/`, rollback tag: `v1.1.6`):
+- **Floating CTA Auto-Hide Over Footer:** Added `IntersectionObserver` on `.site-footer` so `#floatingRfqBtn` smoothly hides when reaching the footer, eliminating overlap with copyright text.
+- **Top-Center Toast:** Repositioned `.toast` below the fixed header (`top: calc(var(--nav-height) + 12px)`) so it never covers mobile Hero CTAs or footer content.
+- **Mobile Layout Upgrades (`<= 768px`):** Switched Home `.cap-grid` to 1-column (eliminating cramped 169px cards), converted `/portfolio` filter tabs into a single horizontally scrollable chip bar so parts appear above the fold, spanned the odd 5th `.material-chip` full-width on `/capabilities` & `/about`, and made mobile CTA/form buttons full-width.
+- **Alignment & Typography Fixes:** Kept Desktop EN `"View all capabilities"` on the same row as the heading, aligned Desktop `/about` 5-chip titles (`min-height: 2.75em`), normalized `.filter-btn` (`min-height: 38px`), `.search-input` (`height: 40px`), and `.form-field input` (`height: 46px`), fixed EN singular `"1 machined part listed"`, and wrapped `(PTFE)` cleanly in `cap_3_desc`.
+- **Modal, History & SEO Polish:** Auto-closed `#partLightbox` / `#profileModal` on route change, added `popstate` listener alongside `hashchange`, added `max-height: calc(100svh - 32px); overflow-y: auto;` to modals, updated `#profileModal` raw HTML text, and added `width="905" height="694"` on `hero_swarf.webp`.
+- **Asset Cleanup:** Removed unused `parts-data.json` (`15.3 KB`); kept original tightly-compressed hero WebP assets (`hero_swarf.webp`, `tools_left.webp`, `tools_right.webp`) untouched to preserve crisp alpha edges.
+
 ## v1.1.6 (2026-12-23)
 **Tighter Hero Scroll Distance (`0.7×`)** (`https://atrascompany.github.io/`):
 - Scaled actual hero scroll travel (`trackHeight - 100vh`) to `0.7×`: desktop `370vh → 290vh` (`270vh → 190vh` scroll), mobile `270vh → 220vh` (`170vh → 120vh` scroll), keeping the 2-revolution rotation and `ATRAS` wordmark timing intact.
